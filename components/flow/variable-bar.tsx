@@ -14,7 +14,7 @@ export const VariableBar: React.FC = () => {
   if (entries.length === 0) return null;
 
   return (
-    <div className="pointer-events-auto absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex max-w-[85vw] items-center gap-2 overflow-x-auto rounded-full border border-border/80 bg-card/90 px-4 py-1.5 shadow-lg backdrop-blur text-xs font-mono animate-in fade-in slide-in-from-bottom-2 duration-200">
+    <div className="pointer-events-auto flex min-w-0 max-w-full items-center gap-2 overflow-x-auto rounded-full border border-border/80 bg-card/90 px-4 py-1.5 shadow-lg backdrop-blur text-xs font-mono animate-in fade-in slide-in-from-bottom-2 duration-200">
       <div className="flex items-center gap-1.5 font-sans font-bold text-[11px] text-muted-foreground uppercase shrink-0 border-r border-border/60 pr-2.5">
         <Variable className="h-3.5 w-3.5 text-primary" />
         <span>{t("tab.values")}:</span>

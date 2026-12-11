@@ -1,0 +1,11 @@
+import { chromium } from "../rec/node_modules/playwright-core/index.mjs";
+import path from "node:path";
+const [inFile, outFile, w = "1080", h = "1350", dpr = "2"] = process.argv.slice(2);
+const EXE = path.join(process.env.HOME, "Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing");
+const b = await chromium.launch({ executablePath: EXE });
+const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: +dpr });
+await p.goto("file://" + path.resolve(inFile), { waitUntil: "networkidle" });
+await p.evaluate(() => document.fonts.ready);
+await p.waitForTimeout(400);
+await p.screenshot({ path: outFile, fullPage: h === "0" });
+await b.close();
