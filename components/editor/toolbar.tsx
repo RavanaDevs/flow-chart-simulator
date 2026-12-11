@@ -2,16 +2,10 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useGraphStore } from "@/stores/graph-store";
 import { useRunStore } from "@/stores/run-store";
-import { compile } from "@/lib/graph/compile";
 import { useT } from "@/hooks/use-t";
 import { LocaleToggle } from "./locale-toggle";
 import { ThemeToggle } from "./theme-toggle";
 import {
-  Play,
-  Pause,
-  StepForward,
-  RotateCcw,
-  Undo2,
   Download,
   Upload,
   Focus,
@@ -32,8 +26,6 @@ import { AUTOSAVE_KEY } from "@/hooks/use-autosave";
 import { toast } from "sonner";
 import { exportDocument, importDocument } from "@/lib/persistence/document";
 
-import { useReactFlow } from "@xyflow/react";
-
 type ToolbarProps = {
   speedMs: number;
   setSpeedMs: (speed: number) => void;
@@ -50,50 +42,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   const { t, resolveMessage } = useT();
   const { nodes, edges, loadDocument, resetGraph } = useGraphStore();
   const [confirmNewOpen, setConfirmNewOpen] = useState(false);
-  const { state, history, isPlaying, loadProgram, play, pause, tick, stepBack, resetRun } =
-    useRunStore();
-  const { fitView } = useReactFlow();
-
-  const isMidRun =
-    state.status === "running" || state.status === "awaiting-input";
-  const isFinished = state.status === "finished" || state.status === "error";
-
-  const handleReset = () => {
-    resetRun();
-    fitView({ duration: 400, padding: 0.2 });
-  };
-
-  /**
-   * Compile and load, unless a run is already part-way through — Run and Step
-   * share one execution, so pressing Run after stepping by hand must continue
-   * from where the student stopped rather than start over.
-   */
-  const ensureProgram = (): boolean => {
-    if (isMidRun) return true;
-
-    const cRes = compile({ nodes, edges });
-    if (!cRes.ok) {
-      const errRes = resolveMessage(cRes.diagnostics[0]);
-      toast.error(errRes.message);
-      return false;
-    }
-    loadProgram(cRes.program);
-    return true;
-  };
-
-  const handleRun = () => {
-    if (isPlaying) {
-      pause();
-      return;
-    }
-    if (!ensureProgram()) return;
-    play();
-  };
-
-  const handleStep = () => {
-    if (!ensureProgram()) return;
-    tick();
-  };
+  const resetRun = useRunStore((s) => s.resetRun);
 
   const handleExport = () => {
     const jsonStr = exportDocument(nodes, edges);
@@ -139,56 +88,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   };
 
   return (
-    <div className="flex h-12 w-full items-center justify-between border-b border-border bg-card px-4 shadow-sm">
-      {/* Run / Execution Controls */}
-      <div className="flex items-center gap-2">
-        <Button
-          size="sm"
-          onClick={handleRun}
-          className="bg-primary font-semibold text-primary-foreground hover:bg-primary/90"
-        >
-          {isPlaying ? (
-            <Pause className="mr-1.5 h-4 w-4 fill-current" />
-          ) : (
-            <Play className="mr-1.5 h-4 w-4 fill-current" />
-          )}
-          {isPlaying ? t("toolbar.pause") : t("toolbar.run")}
-        </Button>
-
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={handleStep}
-          disabled={
-            isPlaying || isFinished || state.status === "awaiting-input"
-          }
-        >
-          <StepForward className="mr-1.5 h-4 w-4" />
-          {t("toolbar.step")}
-        </Button>
-
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={stepBack}
-          disabled={history.length === 0 || isPlaying}
-          title={t("toolbar.stepBack")}
-        >
-          <Undo2 className="mr-1.5 h-4 w-4" />
-          {t("toolbar.stepBack")}
-        </Button>
-
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={handleReset}
-          disabled={state.status === "idle" && history.length === 0}
-        >
-          <RotateCcw className="mr-1.5 h-4 w-4" />
-          {t("toolbar.reset")}
-        </Button>
-      </div>
-
+    <div className="flex h-12 w-full items-center justify-end border-b border-border bg-card px-4 shadow-sm">
       {/* Speed & Viewport Controls */}
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">

@@ -29,6 +29,7 @@ import {
 import { EDGE_COLORS } from "./constants";
 import { toast } from "sonner";
 import { VariableBar } from "./variable-bar";
+import { RunControls } from "./run-controls";
 
 /**
  * Reuse the existing canvas node whenever nothing semantic changed, so a
@@ -291,7 +292,13 @@ export const FlowCanvas: React.FC = () => {
         <Controls />
       </ReactFlow>
 
-      <VariableBar />
+      {/* Floating bottom row: values centred in the free space, run controls docked right */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex items-center gap-3 pl-16 pr-4">
+        <div className="flex min-w-0 flex-1 justify-center">
+          <VariableBar />
+        </div>
+        <RunControls />
+      </div>
     </div>
   );
 };
