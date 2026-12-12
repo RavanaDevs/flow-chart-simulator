@@ -240,6 +240,248 @@
     "toast.importFailed": "Import failed: {error}",
     "toast.cleared": "Canvas cleared. A fresh Start block is ready.",
     "toast.exported": "Flowchart exported to file.",
-    "canvas.loading": "Loading Flowchart Canvas..."
+    "canvas.loading": "Loading Flowchart Canvas...",
+    "toolbar.navFlowchart": "Flowcharts",
+    "toolbar.navSql": "SQL"
+  },
+  "sql": {
+    "errors": {
+      "SQL_LEX_UNKNOWN_CHARACTER": {
+        "message": "Unknown character '{char}'.",
+        "hint": "Remove it, or check you didn't mean a different symbol."
+      },
+      "SQL_LEX_UNTERMINATED_STRING": {
+        "message": "This text has no closing quote.",
+        "hint": "Text in SQL goes between quotes, like 'Kandy'. Add the closing quote."
+      },
+      "SQL_LEX_UNTERMINATED_COMMENT": {
+        "message": "This /* comment never ends.",
+        "hint": "Close it with */."
+      },
+      "SQL_PARSE_EMPTY": {
+        "message": "There is no query yet.",
+        "hint": "Type a query such as SELECT * FROM students; or pick an example."
+      },
+      "SQL_PARSE_UNEXPECTED_TOKEN": {
+        "message": "Unexpected '{found}' here.",
+        "hint": "MySQL expected {expected} here."
+      },
+      "SQL_PARSE_EXPECTED_EXPRESSION": {
+        "message": "Expected a value or column name, but found '{found}'.",
+        "hint": "Something is missing. For example, WHERE needs a condition such as marks > 50."
+      },
+      "SQL_PARSE_EXPECTED_NAME": {
+        "message": "Expected a table or column name, but found '{found}'.",
+        "hint": "Names start with a letter, like students or marks."
+      },
+      "SQL_PARSE_EXPECTED_NUMBER": {
+        "message": "Expected a whole number, but found '{found}'.",
+        "hint": "LIMIT needs a whole number, like LIMIT 5."
+      },
+      "SQL_PARSE_UNSUPPORTED_STATEMENT": {
+        "message": "{found} isn't available in this simulator yet.",
+        "hint": "The tables are already made for you. Try SELECT, INSERT, UPDATE or DELETE."
+      },
+      "SQL_PARSE_UNSUPPORTED_FEATURE": {
+        "message": "{feature} isn't available in this simulator yet.",
+        "hint": "This version works with one table at a time."
+      },
+      "SQL_PARSE_MULTIPLE_STATEMENTS": {
+        "message": "Only one query can run at a time.",
+        "hint": "Remove everything after the first semicolon (;)."
+      },
+      "SQL_PARSE_CLAUSE_ORDER": {
+        "message": "{clause} must come before {after}.",
+        "hint": "Clauses go in this order: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT."
+      },
+      "SQL_UNKNOWN_TABLE": {
+        "message": "There is no table called '{name}'.",
+        "hint": "Check the table names in the Database list on the left."
+      },
+      "SQL_UNKNOWN_TABLE_DID_YOU_MEAN": {
+        "message": "There is no table called '{name}'.",
+        "hint": "Did you mean '{suggestion}'?"
+      },
+      "SQL_UNKNOWN_COLUMN": {
+        "message": "Unknown column '{name}'.",
+        "hint": "Check the column names in the Database list on the left."
+      },
+      "SQL_UNKNOWN_COLUMN_DID_YOU_MEAN": {
+        "message": "Unknown column '{name}'.",
+        "hint": "Did you mean '{suggestion}'?"
+      },
+      "SQL_ALIAS_IN_WHERE": {
+        "message": "WHERE can't use the name '{name}' yet.",
+        "hint": "WHERE runs before SELECT, so the AS names from SELECT don't exist yet. Write the full expression instead."
+      },
+      "SQL_AGGREGATE_IN_WHERE": {
+        "message": "{fn}() can't be used here.",
+        "hint": "This part works on one row at a time, but {fn}() needs a whole group of rows. Use HAVING after GROUP BY instead."
+      },
+      "SQL_AGGREGATE_NESTED": {
+        "message": "{fn}() can't go inside another group function.",
+        "hint": "Use COUNT, SUM, AVG, MIN or MAX one at a time."
+      },
+      "SQL_AGGREGATE_IN_GROUP_BY": {
+        "message": "You can't GROUP BY {fn}().",
+        "hint": "GROUP BY needs a column, such as GROUP BY class."
+      },
+      "SQL_NOT_GROUPED": {
+        "message": "'{name}' isn't in GROUP BY.",
+        "hint": "Each group becomes one row, so MySQL can't pick a single {name} for it. Add {name} to GROUP BY, or use a function such as MAX({name})."
+      },
+      "SQL_STAR_NOT_ALLOWED": {
+        "message": "* can't be used here.",
+        "hint": "* means 'all columns' after SELECT, or 'all rows' in COUNT(*)."
+      },
+      "SQL_UNKNOWN_FUNCTION": {
+        "message": "There is no function called {name}().",
+        "hint": "Try COUNT, SUM, AVG, MIN, MAX, ROUND, UPPER, LOWER, LENGTH or CONCAT."
+      },
+      "SQL_WRONG_ARG_COUNT": {
+        "message": "{name}() needs {expected} value(s) inside its brackets.",
+        "hint": "Check the values and commas inside {name}( )."
+      },
+      "SQL_ORDER_POSITION_OUT_OF_RANGE": {
+        "message": "There is no column number {position}.",
+        "hint": "Your SELECT has {count} column(s)."
+      },
+      "SQL_TEXT_IN_ARITHMETIC": {
+        "message": "Can't do maths with the text '{value}'.",
+        "hint": "In MySQL, + only adds numbers. To join text together, use CONCAT(a, b)."
+      },
+      "SQL_COLUMN_COUNT_MISMATCH": {
+        "message": "Row {row} has {found} value(s), but {expected} column(s) were listed.",
+        "hint": "Give exactly one value for each column."
+      },
+      "SQL_DUPLICATE_COLUMN": {
+        "message": "Column '{name}' is listed twice.",
+        "hint": "Each column can appear only once."
+      },
+      "SQL_DUPLICATE_KEY": {
+        "message": "Duplicate value '{value}' for the key {column}.",
+        "hint": "{column} is the primary key, so no two rows can share it. Leave it out to get a new number automatically."
+      },
+      "SQL_NULL_NOT_ALLOWED": {
+        "message": "Column '{column}' can't be NULL.",
+        "hint": "This column must always have a value."
+      },
+      "SQL_NO_DEFAULT_VALUE": {
+        "message": "Column '{column}' needs a value.",
+        "hint": "Add {column} to the column list and give it a value."
+      },
+      "SQL_BAD_NUMBER": {
+        "message": "'{value}' is not a number, but {column} holds numbers.",
+        "hint": "Write numbers without quotes, like 75."
+      },
+      "SQL_BAD_DATE": {
+        "message": "'{value}' is not a valid date for {column}.",
+        "hint": "Write dates as 'YYYY-MM-DD', like '2012-03-14'."
+      },
+      "SQL_DATA_TOO_LONG": {
+        "message": "That text is too long for {column}.",
+        "hint": "{column} holds at most {max} characters."
+      },
+      "SQL_WARN_UPDATE_ALL_ROWS": {
+        "message": "This UPDATE has no WHERE, so it changes every row in {table}.",
+        "hint": "Add WHERE to choose which rows to change."
+      },
+      "SQL_WARN_DELETE_ALL_ROWS": {
+        "message": "This DELETE has no WHERE, so it deletes every row in {table}.",
+        "hint": "Add WHERE to choose which rows to delete. (Reset data brings them back.)"
+      }
+    },
+    "ui": {
+      "sql.title": "SQL Simulator",
+      "sql.subtitle": "Watch MySQL run your query, one step at a time",
+      "sql.nav.flowchart": "Flowcharts",
+      "sql.nav.sql": "SQL",
+      "sql.db.title": "Database",
+      "sql.db.reset": "Reset data",
+      "sql.db.resetDone": "The tables are back to their starting data.",
+      "sql.db.primaryKey": "Primary key",
+      "sql.db.insertName": "Click to add this name to your query",
+      "sql.db.preview": "Show rows",
+      "sql.examples.title": "Examples",
+      "sql.example.selectAll": "Every row and column",
+      "sql.example.columns": "Choose columns",
+      "sql.example.where": "Filter with WHERE",
+      "sql.example.andOr": "AND / OR",
+      "sql.example.nulls": "Missing values (NULL)",
+      "sql.example.like": "Text patterns (LIKE)",
+      "sql.example.orderLimit": "Top 3 (ORDER BY, LIMIT)",
+      "sql.example.count": "Count and average",
+      "sql.example.groupBy": "Groups (GROUP BY)",
+      "sql.example.having": "Filter groups (HAVING)",
+      "sql.example.insert": "Add a row (INSERT)",
+      "sql.example.update": "Change rows (UPDATE)",
+      "sql.example.delete": "Remove rows (DELETE)",
+      "sql.editor.title": "Your query",
+      "sql.editor.placeholder": "Type a query, e.g. SELECT * FROM students;",
+      "sql.editor.ok": "Looks good. Press Run.",
+      "sql.editor.locked": "Press Reset to edit the query again.",
+      "sql.run": "Run",
+      "sql.pause": "Pause",
+      "sql.stepRow": "Next row",
+      "sql.stepStage": "Next clause",
+      "sql.stepBack": "Back",
+      "sql.finish": "Finish",
+      "sql.reset": "Reset",
+      "sql.speed": "Speed",
+      "sql.speed.slow": "Slow",
+      "sql.speed.normal": "Normal",
+      "sql.speed.fast": "Fast",
+      "sql.pipeline.title": "How MySQL runs it",
+      "sql.pipeline.note": "You write SELECT first, but MySQL runs it after FROM, WHERE and GROUP BY.",
+      "sql.pipeline.allRows": "all rows",
+      "sql.stage.from": "Take every row from the table.",
+      "sql.stage.where": "Check each row. Keep it only if the condition is TRUE.",
+      "sql.stage.group": "Put rows with the same value into the same group.",
+      "sql.stage.groupAll": "No GROUP BY, so all rows make one group for the group functions.",
+      "sql.stage.having": "Check each group. Keep it only if the condition is TRUE.",
+      "sql.stage.select": "Work out the columns to show for each row.",
+      "sql.stage.selectGrouped": "Work out one result row for each group.",
+      "sql.stage.distinct": "Remove rows that are exact copies.",
+      "sql.stage.order": "Sort the rows.",
+      "sql.stage.limit": "Keep only the first rows.",
+      "sql.stage.values": "Build the new rows and check each value fits its column.",
+      "sql.stage.insert": "Add each new row to the table.",
+      "sql.stage.update": "Change the matching rows, one at a time.",
+      "sql.stage.delete": "Remove the matching rows, one at a time.",
+      "sql.inspect.idle": "Press Run, or step through with Next row.",
+      "sql.inspect.in": "Rows in",
+      "sql.inspect.out": "Rows out",
+      "sql.inspect.groups": "Groups",
+      "sql.inspect.newRows": "New rows",
+      "sql.inspect.table": "Table {table}",
+      "sql.inspect.working": "Working",
+      "sql.inspect.progress": "{cursor} of {units}",
+      "sql.inspect.waiting": "Waiting for earlier steps…",
+      "sql.inspect.notSelected": "not selected",
+      "sql.verdict.true": "kept",
+      "sql.verdict.false": "removed",
+      "sql.verdict.null": "NULL is not TRUE, so removed",
+      "sql.diff.added": "added",
+      "sql.diff.changed": "changed",
+      "sql.diff.unchanged": "matched, no change",
+      "sql.diff.deleted": "deleted",
+      "sql.rowCount.one": "{n} row",
+      "sql.rowCount.other": "{n} rows",
+      "sql.groupCount.one": "{n} group",
+      "sql.groupCount.other": "{n} groups",
+      "sql.empty": "No rows",
+      "sql.result.title": "Result",
+      "sql.result.empty": "Run the query to see its result here.",
+      "sql.result.rowsInSet.one": "{n} row in set",
+      "sql.result.rowsInSet.other": "{n} rows in set",
+      "sql.result.affected.one": "Query OK, {n} row affected",
+      "sql.result.affected.other": "Query OK, {n} rows affected",
+      "sql.result.matched": "Rows matched: {matched}  Changed: {changed}",
+      "sql.result.saved": "The table has been changed. Reset data to undo.",
+      "sql.error.title": "Error",
+      "sql.error.atRow": "while working on the highlighted row",
+      "sql.warning.title": "Careful",
+      "sql.endOfQuery": "the end of the query"
+    }
   }
 }

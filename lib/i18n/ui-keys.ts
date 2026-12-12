@@ -73,4 +73,6 @@ export type UiKey =
   | "toast.importFailed"
   | "toast.cleared"
   | "toast.exported"
-  | "canvas.loading";
+  | "canvas.loading"
+  | "toolbar.navFlowchart"
+  | "toolbar.navSql";

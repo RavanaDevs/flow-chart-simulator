@@ -124,6 +124,8 @@ const ALL_UI_KEYS: UiKey[] = [
   "toast.cleared",
   "toast.exported",
   "canvas.loading",
+  "toolbar.navFlowchart",
+  "toolbar.navSql",
 ];
 
 const CATALOGS = {

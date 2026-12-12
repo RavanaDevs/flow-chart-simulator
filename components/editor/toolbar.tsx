@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useGraphStore } from "@/stores/graph-store";
 import { useRunStore } from "@/stores/run-store";
@@ -89,6 +90,19 @@ export const Toolbar: React.FC<ToolbarProps> = ({
 
   return (
     <div className="flex h-12 w-full items-center justify-end border-b border-border bg-card px-4 shadow-sm">
+      {/* Mode switch: flowcharts ↔ SQL */}
+      <nav className="mr-auto flex items-center gap-0.5 rounded-md border border-border bg-muted/40 p-0.5 text-xs">
+        <span className="rounded bg-card px-2.5 py-0.5 font-semibold text-foreground shadow-sm" aria-current="page">
+          {t("toolbar.navFlowchart")}
+        </span>
+        <Link
+          href="/sql"
+          className="rounded px-2.5 py-0.5 font-semibold text-muted-foreground transition-all hover:text-foreground"
+        >
+          {t("toolbar.navSql")}
+        </Link>
+      </nav>
+
       {/* Speed & Viewport Controls */}
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
