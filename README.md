@@ -73,7 +73,17 @@ While a program runs:
 
 Validation appears on the block as a badge, and in full in the **Checks** tab. The record panel on the right — **Output**, **Values**, **Checks** — is collapsed by default and opens when it is wanted.
 
-Both a light and a dark theme ship, light by default, with a toggle in the toolbar.
+Both a light and a dark theme ship, light by default. Theme, language, run speed and follow-the-block live behind the **Settings** gear; **File** holds New, Open and Save.
+
+### Touch, phones and smart boards
+
+The editor works with a finger as well as a mouse. Tap a block to show its ports, then either drag from a port or tap one port and then another to connect them. A selected block or arrow shows its own delete button. Blocks can be dragged out of the palette by touch, or tapped to drop into free space. On phones the palette becomes a strip along the top and the record panel opens as a bottom sheet.
+
+**Teacher** mode (toolbar switch) adds a board tool bar for smart boards: pen, highlighter, eraser, laser pointer and spotlight, with colours, sizes, undo and full screen. Drawings stick to the flowchart when the board is panned or zoomed, two fingers pan and zoom while a drawing tool is active, and drawings are never saved into the flowchart file.
+
+### Install and offline
+
+The app is a PWA. Install it from the browser (or **Settings → Install app**) and it opens like an app and keeps working with no internet connection. The service worker only registers in production builds (`pnpm build && pnpm start`), never under `pnpm dev`.
 
 ## Running it
 
@@ -133,8 +143,8 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/u
 
 Prototype, and usable end to end.
 
-Built: all seven block types, connection rules, four-sided ports and loops as back-edges, inline multi-line editing, compile + validation shown both on the block and in the Checks panel, Run / Pause / Step / Step Back / Reset, on-block input prompts and output, per-kind block colour, a live variable bar, light and dark themes, English and Sinhala, snap-to-grid, autosave, JSON import/export.
+Built: all seven block types, connection rules, four-sided ports and loops as back-edges, inline multi-line editing, compile + validation shown both on the block and in the Checks panel, Run / Pause / Step / Step Back / Reset, on-block input prompts and output, per-kind block colour, a live variable bar, light and dark themes, English and Sinhala, snap-to-grid, autosave, JSON import/export, touch and phone layouts, teacher mode with board drawing tools, installable offline PWA.
 
-Not built yet: editor undo/redo, a worked-example library, accounts or any backend, a mobile layout, and image export.
+Not built yet: editor undo/redo, a worked-example library, accounts or any backend, and image export.
 
 `CHANGELOG.md` records what changed and when. `docs/PLAN.md`, `docs/PLAN-V2.md` and `docs/PLAN-V3.md` record *why* — the reasoning, the open questions, and the known issues. Read them before relitigating a design decision.

@@ -80,13 +80,14 @@ export const BlockPrompt: React.FC<BlockPromptProps> = ({ nodeId }) => {
             inputMode={type === "number" ? "decimal" : "text"}
             spellCheck={false}
             autoComplete="off"
-            className="w-full bg-transparent font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground/60"
+            className="w-full bg-transparent font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground/60 pointer-coarse:py-1.5 pointer-coarse:text-base"
             placeholder={t("panel.terminal.typeInputPlaceholder", { type })}
           />
           <button
             type="submit"
-            className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-primary text-primary-foreground transition-all hover:opacity-90"
-            title="Submit input"
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-primary text-primary-foreground transition-all hover:opacity-90 pointer-coarse:h-8 pointer-coarse:w-8"
+            title={t("block.submitInput")}
+            aria-label={t("block.submitInput")}
           >
             <CornerDownLeft className="h-3 w-3" />
           </button>

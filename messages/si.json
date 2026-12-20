@@ -172,23 +172,23 @@
     "toolbar.stepBack": "පසුපසට",
     "toolbar.reset": "නැවත මුලට",
     "toolbar.speed": "වේගය",
-    "toolbar.speedSlow": "0.5x (හෙමින්)",
-    "toolbar.speedNormal": "1x (සාමාන්‍ය)",
-    "toolbar.speedFast": "2x (වේගවත්)",
+    "toolbar.speedSlow": "හෙමින්",
+    "toolbar.speedNormal": "සාමාන්‍ය",
+    "toolbar.speedFast": "වේගවත්",
     "toolbar.speedInstant": "සැණෙකින්",
-    "toolbar.follow": "බ්ලොක් එක හඹා යන්න",
+    "toolbar.follow": "ධාවනය වන බ්ලොක් එක හඹා යන්න",
     "toolbar.theme": "තේමාව",
     "toolbar.themeLight": "එළිය",
     "toolbar.themeDark": "අඳුරු",
-    "toolbar.new": "නව",
-    "toolbar.export": "අපනයනය",
-    "toolbar.import": "ආනයනය",
+    "toolbar.new": "නව ගැලීම් සටහනක්",
+    "toolbar.export": "ගොනුවකට සුරකින්න",
+    "toolbar.import": "ගොනුවකින් විවෘත කරන්න…",
     "toolbar.confirmNewTitle": "කැන්වසය හිස් කරන්නද?",
     "toolbar.confirmNewDescription": "මෙමගින් සියලුම බ්ලොක් ඉවත් වී වැඩසටහන් ධාවනය නැවත මුලට සැකසේ.",
     "toolbar.cancel": "අවලංගු කරන්න",
     "toolbar.confirm": "කැන්වසය හිස් කරන්න",
-    "palette.title": "බ්ලොක් එකතුව",
-    "palette.dragOrClick": "අදින්න හෝ ඔබන්න",
+    "palette.title": "බ්ලොක්",
+    "palette.dragOrClick": "කැන්වසය මතට අදින්න, නැතහොත් එකතු කිරීමට ඔබන්න",
     "palette.alreadyOnCanvas": "දැනටමත් කැන්වසයේ ඇත",
     "palette.startDisabledTitle": "ඔබගේ ගැලීම් සටහනෙහි දැනටමත් ආරම්භය බ්ලොක් එකක් ඇත",
     "palette.block.start": "ආරම්භය",
@@ -240,6 +240,317 @@
     "toast.importFailed": "ආනයනය අසාර්ථකයි: {error}",
     "toast.cleared": "කැන්වසය හිස් කරන ලදී. නව ආරම්භය බ්ලොක් එකක් සූදානම්.",
     "toast.exported": "ගැලීම් සටහන ගොනුවකට අපනයනය කරන ලදී.",
-    "canvas.loading": "ගැලීම් සටහන් කැන්වසය පූරණය වෙමින් පවතී..."
+    "canvas.loading": "ගැලීම් සටහන් කැන්වසය පූරණය වෙමින් පවතී...",
+    "toolbar.navFlowchart": "ගැලීම් සටහන්",
+    "toolbar.navSql": "SQL",
+    "app.title": "ගැලීම් සටහන් සිමියුලේටරය",
+    "toolbar.file": "ගොනුව",
+    "toolbar.fileHint": "ගැලීම් සටහන අලුතින් සාදන්න, විවෘත කරන්න හෝ සුරකින්න",
+    "toolbar.newHint": "කැන්වසය හිස් කර ආරම්භය බ්ලොක් එකෙන් පමණක් නැවත අරඹන්න",
+    "toolbar.importHint": ".json ගොනුවක සුරැකි ගැලීම් සටහනක් විවෘත කරන්න",
+    "toolbar.exportHint": "මෙම ගැලීම් සටහන .json ගොනුවක් ලෙස බාගන්න",
+    "toolbar.runHint": "සම්පූර්ණ ගැලීම් සටහනම ධාවනය කරන්න",
+    "toolbar.pauseHint": "විරාමය — පියවර හෝ ධාවනය මෙතැන් සිට ඉදිරියට යයි",
+    "toolbar.stepHint": "එක් බ්ලොක් එකක් ධාවනය කර නවතින්න",
+    "toolbar.stepBackHint": "එක් පියවරක් ආපසු යන්න",
+    "toolbar.resetHint": "ධාවනය නවතා මුලට යන්න",
+    "settings.title": "සැකසුම්",
+    "settings.hint": "තේමාව, භාෂාව, ධාවන වේගය සහ ස්ථාපනය",
+    "settings.appearance": "පෙනුම",
+    "settings.language": "භාෂාව",
+    "settings.running": "ධාවනය",
+    "settings.app": "යෙදුම",
+    "settings.install": "යෙදුම ස්ථාපනය කරන්න",
+    "settings.installHint": "මෙම උපාංගයට එක් කරයි — යෙදුමක් ලෙස විවෘත වන අතර අන්තර්ජාලය නොමැතිවද ක්‍රියා කරයි.",
+    "settings.installed": "මෙම උපාංගයේ ස්ථාපනය කර ඇත",
+    "settings.installIos": "iPhone හෝ iPad හි: Share ඔබා, Add to Home Screen තෝරන්න.",
+    "settings.installBrowser": "මෙම උපාංගයට එක් කිරීමට බ්‍රවුසරයේ Install විකල්පය (ලිපින තීරුවේ හෝ මෙනුවේ) භාවිත කරන්න.",
+    "settings.offlineReady": "නොබැඳි භාවිතය සඳහා සුරකින ලදී",
+    "settings.offlinePending": "නොබැඳි පිටපත සූදානම් වෙමින්…",
+    "settings.offlineNow": "ඔබ නොබැඳිව සිටී — සියල්ල තවමත් ක්‍රියා කරයි.",
+    "settings.darkShortcut": "එළිය / අඳුරු මාරු කරන්න",
+    "mode.label": "ප්‍රකාරය",
+    "mode.student": "සිසු",
+    "mode.teacher": "ගුරු",
+    "mode.studentHint": "ගැලීම් සටහන් සාදා ධාවනය කරන්න",
+    "mode.teacherHint": "ස්මාර්ට් පුවරුවේ ඉගැන්වීමට පෑන, හයිලයිටරය, ලේසර් දර්ශකය සහ ස්පොට්ලයිට් එක් කරයි",
+    "teach.toolbar": "පුවරු මෙවලම්",
+    "teach.select": "තෝරන්න සහ සංස්කරණය",
+    "teach.selectHint": "බ්ලොක් ගෙන යන්න, පෙළ සංස්කරණය කරන්න සහ ඊතල සම්බන්ධ කරන්න",
+    "teach.pen": "පෑන",
+    "teach.penHint": "පුවරුව මත අඳින්න. චලනය හෝ විශාලනය කළත් ඇඳීම් බ්ලොක් සමඟම රැඳේ.",
+    "teach.highlighter": "හයිලයිටරය",
+    "teach.highlighterHint": "විනිවිද පෙනෙන පාටකින් බ්ලොක් සලකුණු කරන්න",
+    "teach.eraser": "මකනය",
+    "teach.eraserHint": "ඔබ ස්පර්ශ කරන ඕනෑම ඇඳීමක් මකා දමන්න",
+    "teach.laser": "ලේසර් දර්ශකය",
+    "teach.laserHint": "බ්ලොක් වෙත යොමු කරන්න — සලකුණු නොතබා රේඛාව මැකී යයි",
+    "teach.spotlight": "ස්පොට්ලයිට්",
+    "teach.spotlightHint": "ඔබගේ දර්ශකය වටා හැර පුවරුවේ ඉතිරි කොටස අඳුරු කරන්න",
+    "teach.style": "පාට සහ ප්‍රමාණය",
+    "teach.color": "පාට",
+    "teach.size": "ප්‍රමාණය",
+    "teach.sizeThin": "සිහින්",
+    "teach.sizeMedium": "මධ්‍යම",
+    "teach.sizeThick": "ඝන",
+    "teach.undo": "ඇඳීම අහෝසි කරන්න",
+    "teach.clear": "සියලු ඇඳීම් මකන්න",
+    "teach.clearHint": "අහෝසි කිරීමෙන් ඒවා නැවත ලැබේ",
+    "teach.fullscreen": "සම්පූර්ණ තිරය",
+    "teach.exitFullscreen": "සම්පූර්ණ තිරයෙන් ඉවත් වන්න",
+    "teach.gestureHint": "අඳින අතරතුර, චලනය සහ විශාලනය සඳහා ඇඟිලි දෙකක් භාවිත කරන්න.",
+    "panel.record": "ධාවන වාර්තාව",
+    "panel.expand": "ධාවන වාර්තාව පෙන්වන්න",
+    "panel.collapse": "ධාවන වාර්තාව සඟවන්න",
+    "panel.recordHint": "ප්‍රතිදානය, විචල්‍ය අගයන් සහ පරීක්ෂණ",
+    "panel.checksIssues": "ගැටලු {count} ක් — පරීක්ෂණ විවෘත කරන්න",
+    "canvas.connectHint": "සම්බන්ධ කිරීමට දැන් වෙනත් බ්ලොක් එකක තොටක් ඔබන්න",
+    "canvas.deleteBlock": "බ්ලොක් එක මකන්න",
+    "canvas.deleteArrow": "ඊතලය මකන්න",
+    "canvas.stopNoOutgoing": "නැවතුම මගින් වැඩසටහන අවසන් වේ, එබැවින් ඉන් පසු කිසිවක් පැමිණිය නොහැක.",
+    "canvas.startNoInbound": "ගැලීම් සටහන ආරම්භ වන්නේ ආරම්භයෙනි — කිසිවක් එයට යොමු නොවේ.",
+    "canvas.branchOccupied": "එම බ්ලොක් එකේ {branch} මාර්ගයට දැනටමත් ඊතලයක් ඇත. පළමුව පැරණි ඊතලය මකන්න.",
+    "canvas.exitOccupied": "එම බ්ලොක් එකෙන් දැනටමත් ඊතලයක් පිටතට යයි. පළමුව පැරණි ඊතලය මකන්න.",
+    "block.submitInput": "ඉදිරිපත් කරන්න"
+  },
+  "sql": {
+    "errors": {
+      "SQL_LEX_UNKNOWN_CHARACTER": {
+        "message": "නොදන්නා අක්ෂරයක් '{char}'.",
+        "hint": "එය ඉවත් කරන්න, නැතහොත් වෙනත් සංකේතයක් අදහස් කළාදැයි බලන්න."
+      },
+      "SQL_LEX_UNTERMINATED_STRING": {
+        "message": "මෙම පාඨයට වසන උද්ධෘත ලකුණක් නැත.",
+        "hint": "SQL හි පාඨ උද්ධෘත ලකුණු අතර ලියයි, උදා: 'Kandy'. වසන ලකුණ එක් කරන්න."
+      },
+      "SQL_LEX_UNTERMINATED_COMMENT": {
+        "message": "මෙම /* විවරණය අවසන් වී නැත.",
+        "hint": "එය */ මගින් වසන්න."
+      },
+      "SQL_PARSE_EMPTY": {
+        "message": "තවම විමසුමක් නැත.",
+        "hint": "SELECT * FROM students; වැනි විමසුමක් ටයිප් කරන්න, නැතහොත් උදාහරණයක් තෝරන්න."
+      },
+      "SQL_PARSE_UNEXPECTED_TOKEN": {
+        "message": "මෙහි '{found}' බලාපොරොත්තු නොවීය.",
+        "hint": "MySQL මෙහි {expected} බලාපොරොත්තු විය."
+      },
+      "SQL_PARSE_EXPECTED_EXPRESSION": {
+        "message": "අගයක් හෝ තීරු නාමයක් අපේක්ෂා කළ නමුත් '{found}' හමු විය.",
+        "hint": "යමක් අඩුයි. උදාහරණයක් ලෙස WHERE සඳහා marks > 50 වැනි කොන්දේසියක් අවශ්‍යයි."
+      },
+      "SQL_PARSE_EXPECTED_NAME": {
+        "message": "වගු හෝ තීරු නාමයක් අපේක්ෂා කළ නමුත් '{found}' හමු විය.",
+        "hint": "නාම අකුරකින් ආරම්භ වේ, උදා: students හෝ marks."
+      },
+      "SQL_PARSE_EXPECTED_NUMBER": {
+        "message": "පූර්ණ සංඛ්‍යාවක් අපේක්ෂා කළ නමුත් '{found}' හමු විය.",
+        "hint": "LIMIT සඳහා LIMIT 5 වැනි පූර්ණ සංඛ්‍යාවක් අවශ්‍යයි."
+      },
+      "SQL_PARSE_UNSUPPORTED_STATEMENT": {
+        "message": "{found} මෙම සිමියුලේටරයේ තවම නැත.",
+        "hint": "වගු දැනටමත් සාදා ඇත. SELECT, INSERT, UPDATE හෝ DELETE උත්සාහ කරන්න."
+      },
+      "SQL_PARSE_UNSUPPORTED_FEATURE": {
+        "message": "{feature} මෙම සිමියුලේටරයේ තවම නැත.",
+        "hint": "මෙම සංස්කරණය වරකට එක් වගුවක් සමඟ පමණක් ක්‍රියා කරයි."
+      },
+      "SQL_PARSE_MULTIPLE_STATEMENTS": {
+        "message": "වරකට ධාවනය කළ හැක්කේ එක් විමසුමක් පමණි.",
+        "hint": "පළමු අර්ධ විරාමයෙන් (;) පසු ඇති සියල්ල ඉවත් කරන්න."
+      },
+      "SQL_PARSE_CLAUSE_ORDER": {
+        "message": "{clause} පැමිණිය යුත්තේ {after} ට පෙරයි.",
+        "hint": "වාක්‍යාංශ මෙම පිළිවෙළට ලියන්න: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT."
+      },
+      "SQL_UNKNOWN_TABLE": {
+        "message": "'{name}' නමින් වගුවක් නැත.",
+        "hint": "වම් පස ඇති දත්ත සමුදාය ලැයිස්තුවේ වගු නාම පරීක්ෂා කරන්න."
+      },
+      "SQL_UNKNOWN_TABLE_DID_YOU_MEAN": {
+        "message": "'{name}' නමින් වගුවක් නැත.",
+        "hint": "ඔබ අදහස් කළේ '{suggestion}' ද?"
+      },
+      "SQL_UNKNOWN_COLUMN": {
+        "message": "නොදන්නා තීරුවක් '{name}'.",
+        "hint": "වම් පස ඇති දත්ත සමුදාය ලැයිස්තුවේ තීරු නාම පරීක්ෂා කරන්න."
+      },
+      "SQL_UNKNOWN_COLUMN_DID_YOU_MEAN": {
+        "message": "නොදන්නා තීරුවක් '{name}'.",
+        "hint": "ඔබ අදහස් කළේ '{suggestion}' ද?"
+      },
+      "SQL_ALIAS_IN_WHERE": {
+        "message": "WHERE හට තවම '{name}' නාමය භාවිත කළ නොහැක.",
+        "hint": "WHERE ධාවනය වන්නේ SELECT ට පෙර නිසා SELECT හි AS නාම තවම නැත. ඒ වෙනුවට සම්පූර්ණ ප්‍රකාශනය ලියන්න."
+      },
+      "SQL_AGGREGATE_IN_WHERE": {
+        "message": "{fn}() මෙහි භාවිත කළ නොහැක.",
+        "hint": "මෙම කොටස වරකට එක් පේළියක් සමඟ ක්‍රියා කරයි, නමුත් {fn}() සඳහා පේළි සමූහයක් අවශ්‍යයි. ඒ වෙනුවට GROUP BY ට පසු HAVING භාවිත කරන්න."
+      },
+      "SQL_AGGREGATE_NESTED": {
+        "message": "{fn}() වෙනත් සමූහ ශ්‍රිතයක් තුළ තැබිය නොහැක.",
+        "hint": "COUNT, SUM, AVG, MIN හෝ MAX වරකට එකක් භාවිත කරන්න."
+      },
+      "SQL_AGGREGATE_IN_GROUP_BY": {
+        "message": "{fn}() මගින් GROUP BY කළ නොහැක.",
+        "hint": "GROUP BY සඳහා GROUP BY class වැනි තීරුවක් අවශ්‍යයි."
+      },
+      "SQL_NOT_GROUPED": {
+        "message": "'{name}' GROUP BY හි නැත.",
+        "hint": "සෑම සමූහයක්ම එක් පේළියක් වන නිසා MySQL හට එක් {name} අගයක් තෝරාගත නොහැක. {name} GROUP BY ට එක් කරන්න, නැතහොත් MAX({name}) වැනි ශ්‍රිතයක් භාවිත කරන්න."
+      },
+      "SQL_STAR_NOT_ALLOWED": {
+        "message": "* මෙහි භාවිත කළ නොහැක.",
+        "hint": "* යන්නෙහි තේරුම SELECT ට පසු 'සියලු තීරු', හෝ COUNT(*) තුළ 'සියලු පේළි' යන්නයි."
+      },
+      "SQL_UNKNOWN_FUNCTION": {
+        "message": "{name}() නමින් ශ්‍රිතයක් නැත.",
+        "hint": "COUNT, SUM, AVG, MIN, MAX, ROUND, UPPER, LOWER, LENGTH හෝ CONCAT උත්සාහ කරන්න."
+      },
+      "SQL_WRONG_ARG_COUNT": {
+        "message": "{name}() හි වරහන් තුළ අගයන් {expected} ක් අවශ්‍යයි.",
+        "hint": "{name}( ) තුළ ඇති අගයන් සහ කොමා පරීක්ෂා කරන්න."
+      },
+      "SQL_ORDER_POSITION_OUT_OF_RANGE": {
+        "message": "තීරු අංක {position} නැත.",
+        "hint": "ඔබේ SELECT හි තීරු {count} ක් ඇත."
+      },
+      "SQL_TEXT_IN_ARITHMETIC": {
+        "message": "'{value}' පාඨය සමඟ ගණනය කළ නොහැක.",
+        "hint": "MySQL හි + මගින් එකතු කරන්නේ සංඛ්‍යා පමණි. පාඨ එකට එක් කිරීමට CONCAT(a, b) භාවිත කරන්න."
+      },
+      "SQL_COLUMN_COUNT_MISMATCH": {
+        "message": "පේළි {row} හි අගයන් {found} ක් ඇත, නමුත් තීරු {expected} ක් ලැයිස්තුගත කර ඇත.",
+        "hint": "සෑම තීරුවකටම හරියටම එක් අගයක් දෙන්න."
+      },
+      "SQL_DUPLICATE_COLUMN": {
+        "message": "'{name}' තීරුව දෙවරක් ලැයිස්තුගත කර ඇත.",
+        "hint": "එක් තීරුවක් එක් වරක් පමණක් ලිවිය හැක."
+      },
+      "SQL_DUPLICATE_KEY": {
+        "message": "{column} යතුර සඳහා '{value}' අගය දැනටමත් ඇත.",
+        "hint": "{column} ප්‍රාථමික යතුර නිසා පේළි දෙකකට එකම අගය තිබිය නොහැක. නව අංකයක් ස්වයංක්‍රීයව ලබා ගැනීමට එය ඉවත් කරන්න."
+      },
+      "SQL_NULL_NOT_ALLOWED": {
+        "message": "'{column}' තීරුව NULL විය නොහැක.",
+        "hint": "මෙම තීරුවට සැමවිටම අගයක් තිබිය යුතුයි."
+      },
+      "SQL_NO_DEFAULT_VALUE": {
+        "message": "'{column}' තීරුවට අගයක් අවශ්‍යයි.",
+        "hint": "{column} තීරු ලැයිස්තුවට එක් කර එයට අගයක් දෙන්න."
+      },
+      "SQL_BAD_NUMBER": {
+        "message": "'{value}' සංඛ්‍යාවක් නොවේ, නමුත් {column} හි ඇත්තේ සංඛ්‍යා ය.",
+        "hint": "සංඛ්‍යා උද්ධෘත ලකුණු නොමැතිව ලියන්න, උදා: 75."
+      },
+      "SQL_BAD_DATE": {
+        "message": "'{value}' යනු {column} සඳහා වලංගු දිනයක් නොවේ.",
+        "hint": "දින 'YYYY-MM-DD' ලෙස ලියන්න, උදා: '2012-03-14'."
+      },
+      "SQL_DATA_TOO_LONG": {
+        "message": "එම පාඨය {column} සඳහා දිග වැඩියි.",
+        "hint": "{column} හි උපරිම අක්ෂර {max} ක් පමණි."
+      },
+      "SQL_WARN_UPDATE_ALL_ROWS": {
+        "message": "මෙම UPDATE හි WHERE නැති නිසා {table} හි සෑම පේළියක්ම වෙනස් වේ.",
+        "hint": "වෙනස් කළ යුතු පේළි තෝරා ගැනීමට WHERE එක් කරන්න."
+      },
+      "SQL_WARN_DELETE_ALL_ROWS": {
+        "message": "මෙම DELETE හි WHERE නැති නිසා {table} හි සෑම පේළියක්ම මැකේ.",
+        "hint": "මැකිය යුතු පේළි තෝරා ගැනීමට WHERE එක් කරන්න. (දත්ත යළි සැකසීමෙන් ඒවා නැවත ලැබේ.)"
+      }
+    },
+    "ui": {
+      "sql.title": "SQL සිමියුලේටරය",
+      "sql.subtitle": "MySQL ඔබේ විමසුම පියවරෙන් පියවර ධාවනය කරන ආකාරය බලන්න",
+      "sql.nav.flowchart": "ගැලීම් සටහන්",
+      "sql.nav.sql": "SQL",
+      "sql.db.title": "දත්ත සමුදාය",
+      "sql.db.reset": "දත්ත යළි සකසන්න",
+      "sql.db.resetDone": "වගු ආරම්භක දත්ත වෙත යළි පැමිණ ඇත.",
+      "sql.db.primaryKey": "ප්‍රාථමික යතුර",
+      "sql.db.insertName": "මෙම නාමය ඔබේ විමසුමට එක් කිරීමට ක්ලික් කරන්න",
+      "sql.db.preview": "පේළි පෙන්වන්න",
+      "sql.examples.title": "උදාහරණ",
+      "sql.example.selectAll": "සියලු පේළි සහ තීරු",
+      "sql.example.columns": "තීරු තෝරන්න",
+      "sql.example.where": "WHERE මගින් පෙරන්න",
+      "sql.example.andOr": "AND / OR",
+      "sql.example.nulls": "නැති අගයන් (NULL)",
+      "sql.example.like": "පාඨ රටා (LIKE)",
+      "sql.example.orderLimit": "ඉහළම 3 (ORDER BY, LIMIT)",
+      "sql.example.count": "ගණන සහ සාමාන්‍යය",
+      "sql.example.groupBy": "සමූහ (GROUP BY)",
+      "sql.example.having": "සමූහ පෙරීම (HAVING)",
+      "sql.example.insert": "පේළියක් එක් කරන්න (INSERT)",
+      "sql.example.update": "පේළි වෙනස් කරන්න (UPDATE)",
+      "sql.example.delete": "පේළි ඉවත් කරන්න (DELETE)",
+      "sql.editor.title": "ඔබේ විමසුම",
+      "sql.editor.placeholder": "විමසුමක් ටයිප් කරන්න, උදා: SELECT * FROM students;",
+      "sql.editor.ok": "හොඳයි. ධාවනය ඔබන්න.",
+      "sql.editor.locked": "විමසුම නැවත සංස්කරණය කිරීමට යළි සකසන්න ඔබන්න.",
+      "sql.run": "ධාවනය",
+      "sql.pause": "නවත්වන්න",
+      "sql.stepRow": "ඊළඟ පේළිය",
+      "sql.stepStage": "ඊළඟ වාක්‍යාංශය",
+      "sql.stepBack": "ආපසු",
+      "sql.finish": "අවසන් කරන්න",
+      "sql.reset": "යළි සකසන්න",
+      "sql.speed": "වේගය",
+      "sql.speed.slow": "සෙමින්",
+      "sql.speed.normal": "සාමාන්‍ය",
+      "sql.speed.fast": "වේගවත්",
+      "sql.pipeline.title": "MySQL එය ධාවනය කරන ආකාරය",
+      "sql.pipeline.note": "ඔබ මුලින්ම SELECT ලියුවත්, MySQL එය ධාවනය කරන්නේ FROM, WHERE සහ GROUP BY ට පසුවයි.",
+      "sql.pipeline.allRows": "සියලු පේළි",
+      "sql.stage.from": "වගුවෙන් සියලු පේළි ගන්න.",
+      "sql.stage.where": "එක් එක් පේළිය පරීක්ෂා කරන්න. කොන්දේසිය TRUE නම් පමණක් එය තබා ගන්න.",
+      "sql.stage.group": "එකම අගය ඇති පේළි එකම සමූහයට දමන්න.",
+      "sql.stage.groupAll": "GROUP BY නැති නිසා සමූහ ශ්‍රිත සඳහා සියලු පේළි එක් සමූහයක් වේ.",
+      "sql.stage.having": "එක් එක් සමූහය පරීක්ෂා කරන්න. කොන්දේසිය TRUE නම් පමණක් එය තබා ගන්න.",
+      "sql.stage.select": "එක් එක් පේළිය සඳහා පෙන්විය යුතු තීරු ගණනය කරන්න.",
+      "sql.stage.selectGrouped": "එක් එක් සමූහය සඳහා එක් ප්‍රතිඵල පේළියක් ගණනය කරන්න.",
+      "sql.stage.distinct": "හරියටම සමාන පේළි ඉවත් කරන්න.",
+      "sql.stage.order": "පේළි පිළිවෙළට සකසන්න.",
+      "sql.stage.limit": "මුල් පේළි පමණක් තබා ගන්න.",
+      "sql.stage.values": "නව පේළි සාදා එක් එක් අගය එහි තීරුවට ගැළපේදැයි පරීක්ෂා කරන්න.",
+      "sql.stage.insert": "එක් එක් නව පේළිය වගුවට එක් කරන්න.",
+      "sql.stage.update": "ගැළපෙන පේළි එකින් එක වෙනස් කරන්න.",
+      "sql.stage.delete": "ගැළපෙන පේළි එකින් එක ඉවත් කරන්න.",
+      "sql.inspect.idle": "ධාවනය ඔබන්න, නැතහොත් ඊළඟ පේළිය මගින් පියවරෙන් පියවර යන්න.",
+      "sql.inspect.in": "ඇතුළු වන පේළි",
+      "sql.inspect.out": "පිටවන පේළි",
+      "sql.inspect.groups": "සමූහ",
+      "sql.inspect.newRows": "නව පේළි",
+      "sql.inspect.table": "{table} වගුව",
+      "sql.inspect.working": "ගණනය කිරීම",
+      "sql.inspect.progress": "{units} න් {cursor}",
+      "sql.inspect.waiting": "පෙර පියවර සඳහා රැඳී සිටී…",
+      "sql.inspect.notSelected": "තෝරා නැත",
+      "sql.verdict.true": "තබා ගත්තා",
+      "sql.verdict.false": "ඉවත් කළා",
+      "sql.verdict.null": "NULL යනු TRUE නොවන නිසා ඉවත් කළා",
+      "sql.diff.added": "එක් කළා",
+      "sql.diff.changed": "වෙනස් කළා",
+      "sql.diff.unchanged": "ගැළපුණා, වෙනසක් නැත",
+      "sql.diff.deleted": "මැකුවා",
+      "sql.rowCount.one": "පේළි {n}",
+      "sql.rowCount.other": "පේළි {n}",
+      "sql.groupCount.one": "සමූහ {n}",
+      "sql.groupCount.other": "සමූහ {n}",
+      "sql.empty": "පේළි නැත",
+      "sql.result.title": "ප්‍රතිඵලය",
+      "sql.result.empty": "ප්‍රතිඵලය මෙහි බැලීමට විමසුම ධාවනය කරන්න.",
+      "sql.result.rowsInSet.one": "ප්‍රතිඵලයේ පේළි {n}",
+      "sql.result.rowsInSet.other": "ප්‍රතිඵලයේ පේළි {n}",
+      "sql.result.affected.one": "විමසුම සාර්ථකයි, පේළි {n} කට බලපෑවා",
+      "sql.result.affected.other": "විමසුම සාර්ථකයි, පේළි {n} කට බලපෑවා",
+      "sql.result.matched": "ගැළපුණු පේළි: {matched}  වෙනස් වූ: {changed}",
+      "sql.result.saved": "වගුව වෙනස් කර ඇත. අහෝසි කිරීමට දත්ත යළි සකසන්න.",
+      "sql.error.title": "දෝෂය",
+      "sql.error.atRow": "ඉස්මතු කළ පේළිය සමඟ වැඩ කරමින් සිටියදී",
+      "sql.warning.title": "පරෙස්සමින්",
+      "sql.endOfQuery": "විමසුමේ අවසානය"
+    }
   }
 }

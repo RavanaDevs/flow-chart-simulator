@@ -3,230 +3,214 @@
 import React, { useState, useMemo } from "react";
 import dynamic from "next/dynamic";
 import { ReactFlowProvider } from "@xyflow/react";
+import { AlertCircle, PanelRightOpen, ScrollText } from "lucide-react";
 import { Toolbar } from "./toolbar";
 import { Palette } from "./palette";
-import { TerminalPanel } from "../panels/terminal-panel";
-import { VariablesPanel } from "../panels/variables-panel";
-import { ProblemsPanel } from "../panels/problems-panel";
+import { RecordTabs, RecordTab } from "../panels/record-tabs";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import { Hint } from "@/components/ui/hint";
 import { useRunner } from "@/hooks/use-runner";
 import { useFollowNode } from "@/hooks/use-follow-node";
 import { useAutosave } from "@/hooks/use-autosave";
+import { useIsDesktop } from "@/hooks/use-media-query";
 import { useGraphStore } from "@/stores/graph-store";
+import { useRunStore } from "@/stores/run-store";
+import { useUiStore } from "@/stores/ui-store";
 import { compile } from "@/lib/graph/compile";
 import { useT } from "@/hooks/use-t";
-import { Terminal as TerminalIcon, Variable, AlertCircle, PanelRightClose, PanelRightOpen } from "lucide-react";
-
-import { useRunStore } from "@/stores/run-store";
 import { cn } from "@/lib/utils";
+
+function CanvasLoading() {
+  const { t } = useT();
+  return (
+    <div className="flex h-full w-full items-center justify-center bg-background text-xs font-semibold text-muted-foreground">
+      {t("canvas.loading")}
+    </div>
+  );
+}
 
 // Client-only dynamic mount for ReactFlow Canvas
 const FlowCanvas = dynamic(
   () => import("../flow/flow-canvas").then((mod) => mod.FlowCanvas),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-full w-full items-center justify-center bg-background text-xs font-semibold text-muted-foreground">
-        Loading Flowchart Canvas...
-      </div>
-    ),
-  }
+  { ssr: false, loading: () => <CanvasLoading /> }
 );
 
 export const EditorShell: React.FC = () => {
-  const [speedMs, setSpeedMs] = useState(400);
-  const [followNode, setFollowNode] = useState(true);
-  const [activeTab, setActiveTab] = useState("output");
-
-  const { nodes, edges } = useGraphStore();
+  const speedMs = useUiStore((s) => s.speedMs);
 
   useRunner(speedMs);
   useAutosave();
 
-  const cRes = useMemo(() => compile({ nodes, edges }), [nodes, edges]);
-  const errorCount = useMemo(() => {
-    if (!cRes.ok) return cRes.diagnostics.length;
-    return cRes.program.warnings.length;
-  }, [cRes]);
-
   return (
     <ReactFlowProvider>
-      <InnerEditorShell
-        speedMs={speedMs}
-        setSpeedMs={setSpeedMs}
-        followNode={followNode}
-        setFollowNode={setFollowNode}
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        errorCount={errorCount}
-      />
+      <InnerEditorShell />
     </ReactFlowProvider>
   );
 };
 
-const InnerEditorShell: React.FC<{
-  speedMs: number;
-  setSpeedMs: (speed: number) => void;
-  followNode: boolean;
-  setFollowNode: (follow: boolean) => void;
-  activeTab: string;
-  setActiveTab: (tab: string) => void;
-  errorCount: number;
-}> = ({
-  speedMs,
-  setSpeedMs,
-  followNode,
-  setFollowNode,
-  activeTab,
-  setActiveTab,
-  errorCount,
-}) => {
+function useErrorCount(): number {
+  const nodes = useGraphStore((s) => s.nodes);
+  const edges = useGraphStore((s) => s.edges);
+  return useMemo(() => {
+    const cRes = compile({ nodes, edges });
+    return cRes.ok ? cRes.program.warnings.length : cRes.diagnostics.length;
+  }, [nodes, edges]);
+}
+
+function ErrorBadge({ count }: { count: number }) {
+  if (count <= 0) return null;
+  return (
+    <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[9px] font-bold text-white shadow-sm">
+      {count}
+    </span>
+  );
+}
+
+const InnerEditorShell: React.FC = () => {
   const { t } = useT();
+  const followNode = useUiStore((s) => s.followNode);
+  const mode = useUiStore((s) => s.mode);
   const status = useRunStore((s) => s.state.status);
   const isWatching = status !== "idle";
+  const errorCount = useErrorCount();
+  const isDesktop = useIsDesktop();
+
+  const [activeTab, setActiveTab] = useState<RecordTab>("output");
   const [isRailCollapsed, setIsRailCollapsed] = useState(true);
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   useFollowNode(followNode);
 
-  return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-background text-foreground">
-      {/* Top Action Toolbar */}
-      <Toolbar
-        speedMs={speedMs}
-        setSpeedMs={setSpeedMs}
-        followNode={followNode}
-        setFollowNode={setFollowNode}
-      />
+  const mobileRecord = !isDesktop && (
+    <Hint label={t("panel.expand")} description={t("panel.recordHint")}>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="relative pointer-coarse:size-10"
+        aria-label={t("panel.expand")}
+        onClick={() => setSheetOpen(true)}
+      >
+        <ScrollText className="size-[18px]" />
+        <ErrorBadge count={errorCount} />
+      </Button>
+    </Hint>
+  );
 
-      {/* Main Workspace Layout */}
-      <div className="flex flex-1 overflow-hidden">
-        {/* Left Block Palette — collapses when watching execution */}
+  const showRail = isDesktop && !isRailCollapsed;
+
+  return (
+    <div
+      data-mode={mode}
+      className="flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground"
+    >
+      <Toolbar mobileRecord={mobileRecord} />
+
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+        {/* Block palette — a top strip on phones, a sidebar from tablets up.
+            It folds away while a run is being watched. */}
         <div
           className={cn(
-            "shrink-0 border-r border-border bg-card transition-all duration-300 overflow-hidden",
-            isWatching ? "w-0 opacity-0 border-r-0" : "w-56 opacity-100"
+            "shrink-0 overflow-hidden bg-card transition-all duration-300",
+            "border-b border-border md:border-r md:border-b-0",
+            isWatching
+              ? "max-h-0 border-b-0 opacity-0 md:max-h-none md:w-0 md:border-r-0"
+              : "max-h-24 opacity-100 md:max-h-none md:w-[84px] lg:w-56"
           )}
         >
           <Palette />
         </div>
 
-        {/* Resizable Canvas & Right Rail Split */}
-        <div className="flex flex-1 overflow-hidden">
-          {isRailCollapsed ? (
-            <>
-              <div className="flex-1">
-                <FlowCanvas />
-              </div>
-              <div className="flex h-full w-10 shrink-0 flex-col items-center gap-2 border-l border-border bg-card py-2">
-                <button
-                  type="button"
-                  onClick={() => setIsRailCollapsed(false)}
-                  className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground transition-colors cursor-pointer"
-                  title="Expand record panel"
-                >
-                  <PanelRightOpen className="h-4 w-4" />
-                </button>
-
-                {errorCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsRailCollapsed(false);
-                      setActiveTab("checks");
-                    }}
-                    className="relative flex h-7 w-7 items-center justify-center rounded-md text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
-                    title={`${errorCount} check issues — click to open Checks`}
-                  >
-                    <AlertCircle className="h-4 w-4" />
-                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-destructive-foreground shadow-sm">
-                      {errorCount}
-                    </span>
-                  </button>
-                )}
-              </div>
-            </>
-          ) : (
+        <div className="flex min-h-0 min-w-0 flex-1">
+          {showRail ? (
             <ResizablePanelGroup orientation="horizontal">
-              {/* Left Flow Canvas */}
               <ResizablePanel defaultSize={65} minSize={30}>
                 <FlowCanvas />
               </ResizablePanel>
 
               <ResizableHandle withHandle />
 
-              {/* Right Output Rail */}
               <ResizablePanel defaultSize={35} minSize={20}>
-                <div className="flex h-full flex-col bg-card border-l border-border">
-                  <Tabs
-                    value={activeTab}
-                    onValueChange={setActiveTab}
-                    className="flex h-full flex-col"
-                  >
-                    <TabsList className="w-full justify-start rounded-none border-b border-border bg-muted/40 p-0 h-10">
-                      <TabsTrigger
-                        value="output"
-                        className="rounded-none border-b-2 border-transparent px-4 py-2 text-xs font-semibold data-[state=active]:border-primary data-[state=active]:bg-card"
-                      >
-                        <TerminalIcon className="mr-1.5 h-3.5 w-3.5" />
-                        {t("tab.output")}
-                      </TabsTrigger>
-                      <TabsTrigger
-                        value="values"
-                        className="rounded-none border-b-2 border-transparent px-4 py-2 text-xs font-semibold data-[state=active]:border-primary data-[state=active]:bg-card"
-                      >
-                        <Variable className="mr-1.5 h-3.5 w-3.5" />
-                        {t("tab.values")}
-                      </TabsTrigger>
-                      <TabsTrigger
-                        value="checks"
-                        className="rounded-none border-b-2 border-transparent px-4 py-2 text-xs font-semibold data-[state=active]:border-primary data-[state=active]:bg-card"
-                      >
-                        <AlertCircle className="mr-1.5 h-3.5 w-3.5" />
-                        {t("tab.checks")}
-                        {errorCount > 0 && (
-                          <Badge
-                            variant="destructive"
-                            className="ml-1.5 px-1.5 py-0 text-[10px]"
-                          >
-                            {errorCount}
-                          </Badge>
-                        )}
-                      </TabsTrigger>
-
-                      <div className="ml-auto flex items-center pr-2">
-                        <button
-                          type="button"
-                          onClick={() => setIsRailCollapsed(true)}
-                          className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground transition-colors cursor-pointer"
-                          title="Collapse record panel"
-                        >
-                          <PanelRightClose className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </TabsList>
-
-                    <TabsContent value="output" className="flex-1 overflow-hidden m-0">
-                      <TerminalPanel />
-                    </TabsContent>
-                    <TabsContent value="values" className="flex-1 overflow-hidden m-0">
-                      <VariablesPanel />
-                    </TabsContent>
-                    <TabsContent value="checks" className="flex-1 overflow-hidden m-0">
-                      <ProblemsPanel />
-                    </TabsContent>
-                  </Tabs>
+                <div className="flex h-full flex-col border-l border-border bg-card">
+                  <RecordTabs
+                    activeTab={activeTab}
+                    onTabChange={setActiveTab}
+                    errorCount={errorCount}
+                    onCollapse={() => setIsRailCollapsed(true)}
+                  />
                 </div>
               </ResizablePanel>
             </ResizablePanelGroup>
+          ) : (
+            <>
+              <div className="relative min-w-0 flex-1">
+                <FlowCanvas />
+              </div>
+
+              {isDesktop && (
+                <div className="flex h-full w-11 shrink-0 flex-col items-center gap-1.5 border-l border-border bg-card py-2">
+                  <Hint label={t("panel.expand")} description={t("panel.recordHint")} side="left">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => setIsRailCollapsed(false)}
+                      aria-label={t("panel.expand")}
+                      className="text-muted-foreground pointer-coarse:size-10"
+                    >
+                      <PanelRightOpen />
+                    </Button>
+                  </Hint>
+
+                  {errorCount > 0 && (
+                    <Hint
+                      label={t("panel.checksIssues", { count: errorCount })}
+                      side="left"
+                    >
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => {
+                          setIsRailCollapsed(false);
+                          setActiveTab("checks");
+                        }}
+                        aria-label={t("panel.checksIssues", { count: errorCount })}
+                        className="relative text-destructive hover:bg-destructive/10 hover:text-destructive pointer-coarse:size-10"
+                      >
+                        <AlertCircle />
+                        <ErrorBadge count={errorCount} />
+                      </Button>
+                    </Hint>
+                  )}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
+
+      {!isDesktop && (
+        <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
+          <SheetContent
+            side="bottom"
+            className="gap-0 rounded-t-2xl pb-[env(safe-area-inset-bottom)] data-[side=bottom]:h-[65dvh]"
+          >
+            <SheetTitle className="sr-only">{t("panel.record")}</SheetTitle>
+            <div className="mx-auto mt-2 mb-1 h-1 w-10 shrink-0 rounded-full bg-border" />
+            <div className="min-h-0 flex-1">
+              <RecordTabs
+                activeTab={activeTab}
+                onTabChange={setActiveTab}
+                errorCount={errorCount}
+              />
+            </div>
+          </SheetContent>
+        </Sheet>
+      )}
     </div>
   );
 };

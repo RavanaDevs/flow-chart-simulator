@@ -55,6 +55,8 @@ Two separate zustand stores, deliberately not slices of one:
 
 - `stores/graph-store.ts` — the document (nodes, edges, selection, `revision`).
 - `stores/run-store.ts` — execution (`Program`, `RunState`, `history` for step-back).
+- `stores/ui-store.ts` — locale, Student/Teacher mode, run speed, follow-the-block; persisted, hydrated once by `PwaProvider`.
+- `stores/annotation-store.ts` — teacher drawings and the active board tool.
 
 Coupling is one-way and only at compile time. Node components subscribe narrowly (`useRunStore(s => s.state.currentNodeId === id)`) so a step re-renders two nodes, not the canvas.
 
@@ -77,6 +79,14 @@ Each of these has already caused a real bug.
 **`appendTerminal()` holds the log at 2000 lines and reports truncation as a *flag* on `RunState`, never as a line in the log.** Emitting a notice per append made the array grow without bound and filled the terminal with copies of its own warning.
 
 **The canvas owns transient interaction state.** `flow-canvas.tsx` keeps React Flow nodes in local state and commits to the store only on drag stop / removal. `mergeNodes` reuses the existing node object when nothing semantic changed — rebuilding it mid-drag hands React Flow a stale position and the node snaps back to where the drag started. Document→canvas sync is a render-phase adjustment, not a `useEffect` (the `react-hooks/set-state-in-effect` rule rejects the effect form, and an effect would paint one stale frame).
+
+**Ports must stack above the block's content (`!z-20` in `node-ports.tsx`).** `NodeFrame`'s content container is `z-10` and covers the whole block, so without it only the half of each port outside the block's edge takes a click — connecting then feels hover-dependent and tap-to-connect misses.
+
+**Touch has no hover and no Delete key.** Ports show on the selected block and rest half-visible under `pointer-coarse:`; their touch ring is a `::after` in `globals.css` (React Flow finds handles with `elementFromPoint`, which counts pseudo-elements). Selected blocks and arrows carry their own delete buttons. React Flow never clears a pending tap-to-connect (`connectionClickStartHandle`) on its own — `flow-canvas.tsx` clears it on pane click and Escape.
+
+**The teacher layer lives inside `<ReactFlow>` at z-index 4.** That puts it above the renderer (also 4, earlier in the DOM) and below panels (5), so the tool bar and zoom controls stay clickable over a drawing. Strokes are in flow coordinates; the layer is `pointer-events: none` under the Select tool. Drawings belong to `stores/annotation-store.ts`, never the graph store — they are not part of the document.
+
+**The service worker registers only in production** (`components/pwa/pwa-provider.tsx`) and unregisters itself under `pnpm dev`. To test offline: `pnpm build`, run the `prod` launch config (port 3101), load once, then stop the server and reload. Bump `VERSION` in `public/sw.js` only when its caching logic changes.
 
 ### Adding a node kind
 

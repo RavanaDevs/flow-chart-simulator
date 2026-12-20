@@ -1,174 +1,72 @@
-import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { useGraphStore } from "@/stores/graph-store";
-import { useRunStore } from "@/stores/run-store";
-import { useT } from "@/hooks/use-t";
-import { LocaleToggle } from "./locale-toggle";
-import { ThemeToggle } from "./theme-toggle";
-import {
-  Download,
-  Upload,
-  Focus,
-  Gauge,
-  FilePlus2,
-} from "lucide-react";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { AUTOSAVE_KEY } from "@/hooks/use-autosave";
-import { toast } from "sonner";
-import { exportDocument, importDocument } from "@/lib/persistence/document";
+import React from "react"
+import Link from "next/link"
+import Image from "next/image"
+import { useT } from "@/hooks/use-t"
+import { ModeToggle } from "./mode-toggle"
+import { FileMenu } from "./file-menu"
+import { SettingsMenu } from "./settings-menu"
+import { FEATURES } from "@/lib/features"
 
 type ToolbarProps = {
-  speedMs: number;
-  setSpeedMs: (speed: number) => void;
-  followNode: boolean;
-  setFollowNode: (follow: boolean) => void;
-};
+  /** Phone-only button that opens the run record as a bottom sheet. */
+  mobileRecord?: React.ReactNode
+}
 
-export const Toolbar: React.FC<ToolbarProps> = ({
-  speedMs,
-  setSpeedMs,
-  followNode,
-  setFollowNode,
-}) => {
-  const { t, resolveMessage } = useT();
-  const { nodes, edges, loadDocument, resetGraph } = useGraphStore();
-  const [confirmNewOpen, setConfirmNewOpen] = useState(false);
-  const resetRun = useRunStore((s) => s.resetRun);
-
-  const handleExport = () => {
-    const jsonStr = exportDocument(nodes, edges);
-    const blob = new Blob([jsonStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `flowchart-${Date.now()}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast.success(t("toast.exported"));
-  };
-
-  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (evt) => {
-      const content = evt.target?.result as string;
-      const res = importDocument(content);
-      if (!res.ok) {
-        const { message } = resolveMessage(res.error);
-        toast.error(t("toast.importFailed", { error: message }));
-        return;
-      }
-      loadDocument(res.doc.nodes, res.doc.edges);
-      resetRun();
-      toast.success(t("toast.imported"));
-    };
-    reader.readAsText(file);
-  };
-
-  const handleNew = () => {
-    resetGraph();
-    resetRun();
-    try {
-      localStorage.removeItem(AUTOSAVE_KEY);
-    } catch {
-      // private-mode or quota failures are not worth blocking the reset over
-    }
-    setConfirmNewOpen(false);
-    toast.success(t("toast.cleared"));
-  };
+/**
+ * Brand (and, when the SQL simulator is on, the app switch) on the left; on the right only what is used every
+ * lesson — mode, file, settings. Everything else lives in Settings.
+ */
+export const Toolbar: React.FC<ToolbarProps> = ({ mobileRecord }) => {
+  const { t } = useT()
 
   return (
-    <div className="flex h-12 w-full items-center justify-end border-b border-border bg-card px-4 shadow-sm">
-      {/* Speed & Viewport Controls */}
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Gauge className="h-4 w-4" />
-          <span>{t("toolbar.speed")}:</span>
-          <select
-            value={speedMs}
-            onChange={(e) => setSpeedMs(Number(e.target.value))}
-            className="rounded border border-border bg-background px-2 py-1 text-xs font-semibold"
-          >
-            <option value={800}>{t("toolbar.speedSlow")}</option>
-            <option value={400}>{t("toolbar.speedNormal")}</option>
-            <option value={150}>{t("toolbar.speedFast")}</option>
-            <option value={0}>{t("toolbar.speedInstant")}</option>
-          </select>
-        </div>
-
-        <Button
-          size="sm"
-          variant={followNode ? "secondary" : "ghost"}
-          onClick={() => setFollowNode(!followNode)}
-          title={t("toolbar.follow")}
-          className="text-xs"
-        >
-          <Focus className="mr-1.5 h-4 w-4" />
-          {t("toolbar.follow")}
-        </Button>
-
-        {/* Theme & Locale Toggles */}
-        <ThemeToggle />
-        <LocaleToggle />
-
-        {/* Persistence Actions */}
-        <div className="flex items-center gap-1.5 border-l border-border pl-3">
-          <Dialog open={confirmNewOpen} onOpenChange={setConfirmNewOpen}>
-            <DialogTrigger
-              render={
-                <Button size="sm" variant="outline" title={t("toolbar.confirmNewTitle")} />
-              }
-            >
-              <FilePlus2 className="mr-1.5 h-3.5 w-3.5" />
-              {t("toolbar.new")}
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>{t("toolbar.confirmNewTitle")}</DialogTitle>
-                <DialogDescription>
-                  {t("toolbar.confirmNewDescription")}
-                </DialogDescription>
-              </DialogHeader>
-              <DialogFooter>
-                <DialogClose render={<Button variant="outline" />}>
-                  {t("toolbar.cancel")}
-                </DialogClose>
-                <Button variant="destructive" onClick={handleNew}>
-                  {t("toolbar.confirm")}
-                </Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-
-          <Button size="sm" variant="outline" onClick={handleExport}>
-            <Download className="mr-1.5 h-3.5 w-3.5" />
-            {t("toolbar.export")}
-          </Button>
-
-          <label className="cursor-pointer">
-            <input
-              type="file"
-              accept=".json"
-              onChange={handleImport}
-              className="hidden"
-            />
-            <div className="inline-flex h-8 items-center justify-center rounded-md border border-input bg-background px-3 py-1 text-xs font-semibold shadow-xs hover:bg-accent hover:text-accent-foreground">
-              <Upload className="mr-1.5 h-3.5 w-3.5" />
-              {t("toolbar.import")}
-            </div>
-          </label>
-        </div>
+    <header className="flex h-12 w-full shrink-0 items-center gap-2 border-b border-border bg-card px-2 pt-[env(safe-area-inset-top)] sm:gap-3 sm:px-3 pointer-coarse:h-14">
+      <div
+        className={
+          FEATURES.SQL_SIMULATOR
+            ? "hidden min-w-0 items-center gap-2 sm:flex"
+            : "flex min-w-0 items-center gap-2"
+        }
+      >
+        <Image
+          src="/icons/icon.svg"
+          alt=""
+          width={28}
+          height={28}
+          unoptimized
+          loading="eager"
+          className="size-7 shrink-0 rounded-md"
+        />
+        <span className="hidden truncate text-sm font-bold tracking-tight lg:block">
+          {t("app.title")}
+        </span>
       </div>
-    </div>
-  );
-};
+
+      {/* App switch: flowcharts ↔ SQL */}
+      {FEATURES.SQL_SIMULATOR && (
+        <nav className="flex items-center gap-0.5 rounded-lg border border-border bg-muted/50 p-0.5 text-xs">
+          <span
+            className="rounded-md bg-card px-2.5 py-1 font-semibold text-foreground shadow-sm ring-1 ring-border"
+            aria-current="page"
+          >
+            {t("toolbar.navFlowchart")}
+          </span>
+          <Link
+            href="/sql"
+            className="rounded-md px-2.5 py-1 font-semibold text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {t("toolbar.navSql")}
+          </Link>
+        </nav>
+      )}
+
+      <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
+        {mobileRecord}
+        <ModeToggle />
+        <div className="mx-0.5 hidden h-5 w-px bg-border sm:block" />
+        <FileMenu />
+        <SettingsMenu showRunSettings />
+      </div>
+    </header>
+  )
+}

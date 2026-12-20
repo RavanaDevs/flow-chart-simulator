@@ -7,6 +7,49 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Unreleased]
+
+**Touch screens, phones, smart boards and offline use.**
+
+### Added
+
+- **Teacher mode.** A Student / Teacher switch on the toolbar. Teacher mode adds a board
+  tool bar on the left edge — pen, highlighter, eraser, laser pointer (a fading trail),
+  spotlight, colour and size, undo, clear and full screen — with keyboard shortcuts
+  (V P H E L S, Esc, Ctrl/⌘+Z) shown in each tooltip. Strokes live in flow coordinates
+  so they stay on the blocks when the board pans or zooms; while a drawing tool is active
+  two fingers pan and zoom and the wheel zooms. Drawings live in their own store
+  (`stores/annotation-store.ts`) and are never saved, exported or compiled. Stroke
+  geometry is pure and tested in `lib/annotate/`.
+- **Installable, offline PWA.** `app/manifest.ts`, app icons, and a hand-written service
+  worker (`public/sw.js`): network-first pages with a cached fallback, cache-first hashed
+  assets. The page posts the chunks it lazily loaded (the canvas) to the worker so the
+  first visit is enough to work offline. Registers only in production builds.
+- **Settings menu.** Theme, language, run speed, follow-the-block and Install now sit
+  behind one gear button; New / Open / Save moved into a **File** menu. Speed, follow and
+  mode are remembered between visits.
+- **Tooltips everywhere.** One `Hint` style — name, a line on what it does, and the
+  shortcut — on every icon control, replacing bare `title` attributes.
+
+### Changed
+
+- **Touch-friendly connecting.** Ports show on the selected block, rest half-visible on
+  touch screens, and have a wide invisible touch ring. Tap one port then another to
+  connect (a hint with Cancel shows while the second is awaited). Selected arrows get a
+  delete button, as there is no Delete key on a touch screen.
+- **Responsive layout.** Phones get a block strip along the top, a bottom-sheet run
+  record and icon-only run controls; tablets get an icon rail. Blocks can be dragged out
+  of the palette by touch, and tapping one drops it into free space in view.
+
+### Fixed
+
+- **The inner half of every port could not be clicked.** The block's content layer sat
+  above the ports, so only the half outside the block's edge received a click — which is
+  much of why connecting felt hover-dependent.
+- React Flow's own controls now follow dark mode.
+
+---
+
 ## [0.2.0] — 2026-08-20
 
 **Input and output moved out of the terminal panel and onto the blocks themselves.**
