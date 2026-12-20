@@ -7,8 +7,7 @@ import { compile } from "@/lib/sql/compile";
 import { useSqlStore } from "@/stores/sql-store";
 import { useSqlPersistence, useSqlRunner } from "@/hooks/use-sql-runner";
 import { useSqlT } from "@/hooks/use-sql-t";
-import { LocaleToggle } from "@/components/editor/locale-toggle";
-import { ThemeToggle } from "@/components/editor/theme-toggle";
+import { SettingsMenu } from "@/components/editor/settings-menu";
 import { cn } from "@/lib/utils";
 import { SchemaSidebar } from "./schema-sidebar";
 import { SqlEditor } from "./sql-editor";
@@ -81,7 +80,7 @@ export const SqlShell: React.FC = () => {
   }
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-background text-foreground">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground">
       <header className="flex h-12 shrink-0 items-center gap-3 border-b border-border bg-card px-4">
         <DatabaseIcon className="h-5 w-5 text-primary" />
         <div className="flex min-w-0 items-baseline gap-2">
@@ -100,8 +99,7 @@ export const SqlShell: React.FC = () => {
           </span>
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <LocaleToggle />
-          <ThemeToggle />
+          <SettingsMenu />
         </div>
       </header>
 

@@ -214,3 +214,62 @@
 .react-flow__node:has([data-block-overlay="prompt"]) {
   z-index: 1200 !important;
 }
+/*
+ * Touch-sized connection ports.
+ *
+ * The visible dot stays small so blocks stay readable, but an invisible ring
+ * around it takes the touch. React Flow finds the port under a finger with
+ * elementFromPoint, which counts a pseudo-element as part of its handle.
+ * Smart boards often report a fine pointer, so teacher mode widens it too.
+ */
+.react-flow__handle.flow-port::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+}
+
+@media (pointer: coarse) {
+  .react-flow__handle.flow-port::after {
+    inset: -12px;
+  }
+}
+
+[data-mode="teacher"] .react-flow__handle.flow-port::after {
+  inset: -12px;
+}
+
+/* A connector is only 32px across; full-size rings would cover it entirely
+   and leave nothing to grab when moving it. */
+.react-flow__node-connector .react-flow__handle.flow-port::after {
+  inset: -4px;
+}
+
+/* The first port of a tap-to-connect stays lit until the second is tapped. */
+.react-flow__handle.clickconnecting {
+  opacity: 1 !important;
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 40%, transparent);
+}
+
+/* Fingers drag the board: stop iOS from selecting text or showing the
+   callout menu on a long press anywhere on the canvas. */
+.react-flow {
+  -webkit-touch-callout: none;
+}
+
+.react-flow__controls-button {
+  width: 28px;
+  height: 28px;
+}
+
+@media (pointer: coarse) {
+  .react-flow__controls-button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+[data-mode="teacher"] .react-flow__controls-button {
+  width: 40px;
+  height: 40px;
+}

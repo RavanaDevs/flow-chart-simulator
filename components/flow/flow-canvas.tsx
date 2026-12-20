@@ -1,10 +1,13 @@
 "use client";
 
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   ReactFlow,
   Background,
   Controls,
+  Panel,
+  useStore,
+  useStoreApi,
   Connection,
   Edge,
   Node,
@@ -30,6 +33,16 @@ import { EDGE_COLORS } from "./constants";
 import { toast } from "sonner";
 import { VariableBar } from "./variable-bar";
 import { RunControls } from "./run-controls";
+import { AnnotationLayer } from "../teacher/annotation-layer";
+import { TeacherToolbar } from "../teacher/teacher-toolbar";
+import { useT } from "@/hooks/use-t";
+import { useUiStore } from "@/stores/ui-store";
+import { useIsCoarsePointer, useIsDesktop } from "@/hooks/use-media-query";
+import { Hand, X } from "lucide-react";
+import { useTheme } from "next-themes";
+
+/** One toast slot for connection mistakes, so dragging past several bad targets never stacks copies. */
+const CONNECT_TOAST = "connect-error";
 
 /**
  * Reuse the existing canvas node whenever nothing semantic changed, so a
@@ -115,6 +128,32 @@ export const FlowCanvas: React.FC = () => {
   const setSelectedId = useGraphStore((s) => s.setSelectedId);
 
   const screenToFlowPosition = useReactFlow().screenToFlowPosition;
+  const { t } = useT();
+  const mode = useUiStore((s) => s.mode);
+  const isTeacher = mode === "teacher";
+  const isCoarse = useIsCoarsePointer();
+  const isDesktop = useIsDesktop();
+  const storeApi = useStoreApi();
+  const { resolvedTheme } = useTheme();
+
+  // Tap-to-connect: React Flow remembers the first port tapped until a second
+  // one is. While that is pending every port is shown and a hint explains the
+  // next step.
+  const clickConnecting = useStore((s) => s.connectionClickStartHandle !== null);
+  const cancelClickConnect = useCallback(() => {
+    if (storeApi.getState().connectionClickStartHandle) {
+      storeApi.setState({ connectionClickStartHandle: null });
+    }
+  }, [storeApi]);
+
+  useEffect(() => {
+    if (!clickConnecting) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") cancelClickConnect();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [clickConnecting, cancelClickConnect]);
 
   // Seed the mirrors from the document rather than from an empty array. The
   // sync below only fires when the store's identity *changes*, so a canvas that
@@ -186,12 +225,12 @@ export const FlowCanvas: React.FC = () => {
       if (!sourceNode || !targetNode) return false;
 
       if (!allowsOutbound(sourceNode.kind)) {
-        toast.error("Stop ends the program, so nothing can come after it.");
+        toast.error(t("canvas.stopNoOutgoing"), { id: CONNECT_TOAST });
         return false;
       }
 
       if (!acceptsInbound(targetNode.kind)) {
-        toast.error("Start is where the flowchart begins — nothing leads into it.");
+        toast.error(t("canvas.startNoInbound"), { id: CONNECT_TOAST });
         return false;
       }
 
@@ -207,15 +246,16 @@ export const FlowCanvas: React.FC = () => {
       if (occupied) {
         toast.error(
           branch
-            ? `The ${branch} path of that block already has an arrow. Delete the old one first.`
-            : "That block already has an arrow coming out of it. Delete the old arrow first."
+            ? t("canvas.branchOccupied", { branch })
+            : t("canvas.exitOccupied"),
+          { id: CONNECT_TOAST }
         );
         return false;
       }
 
       return true;
     },
-    [edges, nodes]
+    [edges, nodes, t]
   );
 
   const onConnect = useCallback(
@@ -277,6 +317,7 @@ export const FlowCanvas: React.FC = () => {
         edges={rfEdges}
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
+        colorMode={resolvedTheme === "dark" ? "dark" : "light"}
         connectionMode={ConnectionMode.Loose}
         isValidConnection={isValidConnection}
         onNodesChange={onNodesChange}
@@ -284,17 +325,56 @@ export const FlowCanvas: React.FC = () => {
         onConnect={onConnect}
         onNodeDragStop={onNodeDragStop}
         onSelectionChange={onSelectionChange}
+        onPaneClick={cancelClickConnect}
         snapToGrid
         snapGrid={[GRID_SIZE, GRID_SIZE]}
+        // Fingers are blunt: snap to a port from further away, and ignore the
+        // wobble of a tap so it is not mistaken for the start of a drag.
+        connectionRadius={isCoarse || isTeacher ? 44 : 24}
+        connectionDragThreshold={isCoarse ? 8 : 1}
+        nodeDragThreshold={isCoarse ? 4 : 1}
+        paneClickDistance={isCoarse ? 6 : 1}
+        defaultEdgeOptions={{ interactionWidth: isCoarse || isTeacher ? 32 : 20 }}
         fitView
       >
         <Background gap={GRID_SIZE} size={1} />
-        <Controls />
+        <Controls
+          orientation="horizontal"
+          showInteractive={false}
+          position={isDesktop ? "bottom-left" : "top-left"}
+          className="overflow-hidden rounded-lg border border-border shadow-sm"
+        />
+
+        {clickConnecting && (
+          <Panel position="top-center" className="!mt-3">
+            <div
+              role="status"
+              className="flex items-center gap-2 rounded-full border border-primary/40 bg-card/95 py-1 pr-1 pl-3 text-xs font-semibold shadow-lg backdrop-blur animate-in fade-in slide-in-from-top-1"
+            >
+              <Hand className="size-4 shrink-0 text-primary" />
+              <span className="max-w-[60vw] sm:max-w-none sm:whitespace-nowrap">
+                {t("canvas.connectHint")}
+              </span>
+              <button
+                type="button"
+                onClick={cancelClickConnect}
+                className="flex h-7 cursor-pointer items-center gap-1 rounded-full bg-muted px-2.5 text-muted-foreground transition-colors hover:text-foreground pointer-coarse:h-9"
+              >
+                <X className="size-3.5" />
+                {t("toolbar.cancel")}
+              </button>
+            </div>
+          </Panel>
+        )}
+
+        {isTeacher && <AnnotationLayer />}
+        {isTeacher && <TeacherToolbar />}
       </ReactFlow>
 
-      {/* Floating bottom row: values centred in the free space, run controls docked right */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex items-center gap-3 pl-16 pr-4">
-        <div className="flex min-w-0 flex-1 justify-center">
+      {/* Floating bottom row: values centred in the free space, run controls
+          docked right. On phones they stack, values above the controls. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-3 z-30 flex flex-col items-center gap-2 px-3 pb-[env(safe-area-inset-bottom)] sm:bottom-5 sm:flex-row sm:gap-3 sm:pr-4 sm:pl-32">
+        <div className="flex w-full min-w-0 justify-center sm:flex-1">
           <VariableBar />
         </div>
         <RunControls />

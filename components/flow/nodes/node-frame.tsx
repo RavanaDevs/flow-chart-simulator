@@ -48,7 +48,7 @@ export const NodeFrame: React.FC<NodeFrameProps> = ({
   const removeNode = useGraphStore((s) => s.removeNode);
   const nodes = useGraphStore((s) => s.nodes);
   const edges = useGraphStore((s) => s.edges);
-  const { resolveMessage } = useT();
+  const { t, resolveMessage } = useT();
 
   const diagnostic = React.useMemo(() => {
     if (propSeverity !== undefined) return null;
@@ -95,12 +95,16 @@ export const NodeFrame: React.FC<NodeFrameProps> = ({
             removeNode(id);
           }}
           className={cn(
-            "absolute -top-3 -right-3 z-30 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-sm opacity-0 transition-opacity hover:scale-110 group-hover:opacity-100",
-            isSelected && "opacity-100"
+            "nodrag nopan absolute -top-3 -right-3 z-30 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-destructive text-white shadow-sm opacity-0 transition-opacity hover:scale-110 group-hover:opacity-100",
+            // On touch there is no hover: the button only appears once the
+            // block is selected, and is big enough for a fingertip.
+            "pointer-coarse:pointer-events-none pointer-coarse:-top-4 pointer-coarse:-right-4 pointer-coarse:h-8 pointer-coarse:w-8 pointer-coarse:group-hover:opacity-0",
+            isSelected && "opacity-100 pointer-coarse:pointer-events-auto pointer-coarse:opacity-100 pointer-coarse:group-hover:opacity-100"
           )}
-          title="Delete block"
+          title={t("canvas.deleteBlock")}
+          aria-label={t("canvas.deleteBlock")}
         >
-          <Trash2 className="h-3.5 w-3.5" />
+          <Trash2 className="h-3.5 w-3.5 pointer-coarse:h-4 pointer-coarse:w-4" />
         </button>
       )}
 
@@ -123,7 +127,7 @@ export const NodeFrame: React.FC<NodeFrameProps> = ({
 
       {/* Connection ports — rendered here rather than by each node so they
           share the frame's positioning context and its hover group. */}
-      <NodePorts kind={kind} nodeId={id} />
+      <NodePorts kind={kind} nodeId={id} selected={!!isSelected} />
 
       {/* Node Content Container */}
       <div className="relative z-10 flex h-full w-full items-center justify-center p-3 text-center text-xs font-medium">
