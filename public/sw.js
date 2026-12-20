@@ -22,7 +22,9 @@ const PAGE_CACHE = `flowchart-pages-${VERSION}`;
 const ASSET_CACHE = `flowchart-assets-${VERSION}`;
 const KNOWN_CACHES = [PAGE_CACHE, ASSET_CACHE];
 
-const PAGES = ["/", "/sql"];
+// "/sql" is left out while FEATURES.SQL_SIMULATOR is off (lib/features.ts):
+// it 404s in production, and a failed precache would abort the install.
+const PAGES = ["/"];
 const FILES = [
   "/manifest.webmanifest",
   "/favicon.ico",
